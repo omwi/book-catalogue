@@ -1,0 +1,55 @@
+.book-card {
+  max-width: var(--max-book-card-width);
+  min-width: var(--min-book-card-width);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--card);
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+.book-card img {
+  border-radius: 8px 8px 0 0;
+}
+
+.book-card .icon-button {
+  position: absolute;
+  top: var(--space-sm);
+  right: var(--space-sm);
+  opacity: 0.85;
+}
+
+.book-info {
+  padding: var(--space-sm);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  flex-grow: 1;
+  gap: var(--space-xs);
+}
+.book-info p {
+  font-size: 0.9rem;
+  font-weight: 500;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+}
+.book-info small {
+  line-height: 1;
+}
+.book-info .author {
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+}
+.book-info .year {
+  color: var(--foreground-lighter);
+  font-size: 0.75rem;
+}
+
+@media (max-width: 768px) {
+}

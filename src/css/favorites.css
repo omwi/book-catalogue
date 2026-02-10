@@ -1,0 +1,82 @@
+.favorites {
+  min-width: 240px;
+  max-width: 320px;
+
+  background-color: var(--card);
+  border-radius: 8px;
+  border: 1px solid var(--secondary);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-direction: column;
+}
+@media (max-width: 768px) {
+  .favorites {
+    max-width: 100%;
+  }
+}
+
+.favorites header {
+  display: flex;
+  flex-direction: row;
+  padding: var(--space-md);
+  border-bottom: 1px solid var(--secondary);
+  gap: var(--space-sm);
+}
+
+.favorites .icon-wrapper {
+  --size: 36px;
+  width: var(--size);
+  height: var(--size);
+  padding: var(--space-sm);
+  border-radius: 12px;
+  background-color: var(--card-accent);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.favorites .icon-wrapper svg {
+  fill: var(--foreground-light);
+}
+.favorites-text {
+  line-height: 1.2;
+}
+
+.favorites-container {
+  padding: var(--space-sm);
+}
+
+.favorite-item {
+  height: fit-content;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--secondary);
+  padding: var(--space-sm);
+}
+
+.favorite-item img {
+  height: 100px;
+  object-fit: cover;
+}
+
+.favorite-item .book-info {
+  min-width: 0;
+}
+
+.favorite-item .icon-button {
+  background-color: inherit;
+}
+
+@media (max-width: 768px) {
+  .favorites header {
+    padding: var(--space-sm);
+  }
+  .favorites-container {
+    padding: var(--space-xs);
+  }
+  .favorite-item {
+    padding: var(--space-xs);
+  }
+}

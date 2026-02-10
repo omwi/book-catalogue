@@ -1,0 +1,30 @@
+body > header {
+  border-bottom: 1px solid var(--secondary);
+}
+
+.header-left {
+  display: flex;
+  gap: var(--space-sm);
+}
+
+.logo-wrapper {
+  background-color: var(--primary);
+  border-radius: 12px;
+  padding: var(--space-xs);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: fit-content;
+  min-width: max-content;
+}
+
+.logo {
+  width: var(--logo-size);
+  height: var(--logo-size);
+}
+
+.logo-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1;
+}

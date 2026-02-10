@@ -1,0 +1,22 @@
+.hero {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: var(--space-xl) var(--space-md);
+  text-align: center;
+}
+
+.hero h1 {
+  line-height: 1;
+  text-wrap: balance;
+}
+
+.hero p {
+  color: var(--foreground-light);
+  text-wrap: pretty;
+}
+
+@media (max-width: 768px) {
+  .hero {
+    padding: var(--space-md) var(--space-sm);
+  }
+}

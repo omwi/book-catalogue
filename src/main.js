@@ -1,0 +1,10 @@
+import './css/style.css';
+import './css/header.css';
+import './css/hero.css';
+import './css/search-input.css';
+import './css/main.css';
+import './css/book-container.css';
+import './css/icon-button.css';
+import './css/book-card.css';
+import './css/favorites.css';
+import './css/footer.css';

@@ -1,0 +1,4 @@
+body > footer {
+  border-top: 1px solid var(--secondary);
+  text-align: center;
+}

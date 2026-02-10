@@ -1,0 +1,36 @@
+.search-input {
+  margin: 0 auto;
+  width: 100%;
+  max-width: 720px;
+  background-color: var(--card);
+  border: 1px solid var(--secondary);
+  border-radius: 12px;
+  padding: var(--space-sm) var(--space-lg);
+  display: flex;
+  flex-direction: row;
+  gap: var(--space-sm);
+  transition: box-shadow 0.2s ease-in-out;
+}
+.search-input svg {
+  width: 1em;
+  height: auto;
+  fill: var(--foreground-light);
+}
+.search-input > input {
+  flex-grow: 1;
+  border: none;
+  background-color: inherit;
+}
+.search-input > input:focus {
+  outline: none;
+}
+.search-input:has(input:focus) {
+  box-shadow: 0 0 0 1px var(--primary);
+}
+@media (max-width: 768px) {
+  main > .search-input {
+    border-radius: 8px;
+    padding: var(--space-xs) var(--space-md);
+    gap: var(--space-xs);
+  }
+}
