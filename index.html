@@ -46,7 +46,7 @@
           />
         </svg>
         <input
-          id="search-text"
+          id="search-input"
           type="search"
           placeholder="Search for books by title or author..."
         />
@@ -54,13 +54,14 @@
 
       <div class="main-container">
         <div id="book-container" class="book-container">
-          <template id="book">
+          <div class="search-state">
+            <div class="spinner disabled"></div>
+            <h6 class="empty-search">Type to search</h6>
+            <h6 class="error disabled">Error</h6>
+          </div>
+          <template id="book-template">
             <article class="card book-card">
-              <img
-                alt="cover"
-                src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
-                data-src=""
-              />
+              <img alt="cover" src="/src/assets/default-book-cover.jpg" />
               <div class="book-info">
                 <p>Title</p>
                 <small class="author">Author</small>
@@ -102,7 +103,7 @@
             </div>
           </header>
           <div id="favorites-container" class="favorites-container">
-            <template id="favorite">
+            <template id="favorite-template">
               <div class="favorite-item">
                 <img
                   alt="cover"
@@ -147,6 +148,6 @@
         </small>
       </div>
     </footer>
-    <script type="module" src="/src/main.js"></script>
+    <script type="module" src="/src/js/main.js"></script>
   </body>
 </html>

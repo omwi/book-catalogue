@@ -14,9 +14,9 @@
   --space-lg: 1.5rem;
   --space-xl: 2rem;
 
-  --wrapper-width: 1080px;
+  --wrapper-width: 1200px;
   --logo-size: 36px;
-  --min-book-card-width: 120px;
+  --min-book-card-width: 160px;
   --max-book-card-width: 240px;
 
   font-family: 'Roboto', sans-serif;
@@ -30,6 +30,12 @@
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+@media (max-width: 768px) {
+  :root {
+    --min-book-card-width: 120px;
+    --max-book-card-width: 100%;
+  }
 }
 
 *,
@@ -121,4 +127,8 @@ body {
   .wrapper {
     padding: var(--space-sm);
   }
+}
+
+.disabled {
+  display: none !important;
 }

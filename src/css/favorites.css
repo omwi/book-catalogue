@@ -1,6 +1,7 @@
 .favorites {
   min-width: 240px;
   max-width: 320px;
+  max-height: 800px;
 
   background-color: var(--card);
   border-radius: 8px;

@@ -3,6 +3,7 @@
   min-width: var(--min-book-card-width);
   position: relative;
   display: flex;
+  justify-content: space-between;
   flex-direction: column;
   background-color: var(--card);
   border-radius: 8px;
@@ -10,6 +11,8 @@
 }
 .book-card img {
   border-radius: 8px 8px 0 0;
+  object-fit: cover;
+  flex-grow: 1;
 }
 
 .book-card .icon-button {
@@ -20,24 +23,24 @@
 }
 
 .book-info {
+  height: fit-content;
   padding: var(--space-sm);
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  flex-grow: 1;
   gap: var(--space-xs);
 }
 .book-info p {
-  font-size: 0.9rem;
+  line-height: 1.2;
+  font-size: 0.85rem;
   font-weight: 500;
   overflow: hidden;
   display: -webkit-box;
   -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
-  line-clamp: 2;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
 }
 .book-info small {
-  line-height: 1;
+  line-height: 1.2;
 }
 .book-info .author {
   overflow: hidden;
