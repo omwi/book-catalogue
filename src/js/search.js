@@ -23,6 +23,7 @@ export function setupSearch() {
   searchInput.addEventListener('input', (e) => {
     page = 1;
     numFound = -1;
+    hideErrorMessage();
     debouncedSearch(e);
   });
 
