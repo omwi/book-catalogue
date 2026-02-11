@@ -1,5 +1,6 @@
 /**Renders books to the DOM.
- * @param {Array} books - An array of books in format { title: string, authors: Array[string], year: number, coverSrc: string|undefined }.
+ * @param {Array} books - An array of books in format
+ * { key: string, title: string, authors: Array[string], year: number, coverSrc: string|undefined }.
  */
 export function renderBooks(books) {
   // Check if the browser supports templates
@@ -13,8 +14,8 @@ export function renderBooks(books) {
   books.forEach((book) => renderBook(bookContainer, book));
 }
 
-/**Renders a book inside the book container.
- * @param {Object} bookData - A book in format { title: string, authors: Array[string], year: number, coverSrc: string|undefined }.
+/**Renders a book inside the book container. Sets the book key as a data attribute.
+ * @param {Object} bookData - A book in format { key: string, title: string, authors: Array[string], year: number, coverSrc: string|undefined }.
  * If coverSrc is undefined, the default book cover will be used.
  */
 function renderBook(bookContainer, bookData) {
@@ -24,6 +25,7 @@ function renderBook(bookContainer, bookData) {
   clone.querySelector('p').textContent = bookData.title;
   clone.querySelector('.author').innerHTML = bookData.authors.join(', <br />');
   clone.querySelector('.year').textContent = bookData.year;
+  clone.querySelector('.book-card').dataset.key = bookData.key;
 
   if (bookData.coverSrc) {
     clone.querySelector('img').src = bookData.coverSrc;

@@ -24,7 +24,8 @@ export function debounce(fn, delay = 500) {
 /**
  * Maps the search results to a list of books.
  * @param {Object} json - The JSON response from the API.
- * @returns {Array} - An array of books in format { title: string, authors: Array[string], year: number, coverSrc: string|undefined }.
+ * @returns {Array} - An array of books in format
+ * { key: string, title: string, authors: Array[string], year: number, coverSrc: string|undefined }.
  */
 export function mapSearchResults(json) {
   if (!json.docs) {
@@ -32,8 +33,9 @@ export function mapSearchResults(json) {
   }
 
   return json.docs.map((doc) => {
-    const { title, author_name, first_publish_year, cover_i } = doc;
+    const { title, author_name, first_publish_year, cover_i, key } = doc;
     return {
+      key: key,
       title: title ? title : 'Unknown Title',
       authors: author_name ? author_name : ['Unknown Author'],
       year: first_publish_year ? first_publish_year : 'Unknown Year',
