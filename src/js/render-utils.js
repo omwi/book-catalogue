@@ -29,3 +29,8 @@ export function hideEmptyQueryMessage() {
   const emptyQuery = document.querySelector('.empty-query');
   emptyQuery.classList.add('disabled');
 }
+
+export function updateFavoriteCount(count) {
+  const favoriteCount = document.getElementById('favorites-count');
+  favoriteCount.textContent = count;
+}

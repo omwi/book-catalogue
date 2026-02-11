@@ -1,3 +1,5 @@
+import { updateFavoriteCount } from './render-utils';
+
 let favorites = [];
 
 export function getFavorites() {
@@ -77,6 +79,8 @@ function renderFavorite(favoriteContainer, favorite) {
   if (book) {
     book.classList.add('active');
   }
+
+  updateFavoriteCount(favorites.length);
 }
 
 /** Un-renders a favorite from the DOM. Toggles icon-button on book card if present
@@ -94,4 +98,6 @@ function unrenderFavorite(key) {
   if (book) {
     book.classList.remove('active');
   }
+
+  updateFavoriteCount(favorites.length);
 }
