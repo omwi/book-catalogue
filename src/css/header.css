@@ -2,6 +2,13 @@ body > header {
   border-bottom: 1px solid var(--secondary);
 }
 
+body > header .wrapper {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+}
+
 .header-left {
   display: flex;
   gap: var(--space-sm);
@@ -27,4 +34,14 @@ body > header {
   display: flex;
   flex-direction: column;
   line-height: 1;
+}
+
+body > header .icon-button {
+  padding: var(--space-xs);
+  background-color: inherit;
+}
+body > header .icon-button svg {
+  /* background-color: inherit; */
+  width: var(--logo-size);
+  height: var(--logo-size);
 }

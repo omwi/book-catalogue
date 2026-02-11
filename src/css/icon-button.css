@@ -16,6 +16,9 @@
 .icon-button svg {
   fill: var(--primary);
 }
+[data-theme='dark'] .icon-button svg {
+  fill: var(--secondary);
+}
 .icon-button svg .icon-filled {
   opacity: 0;
   transition: opacity 0.2s ease-in-out;

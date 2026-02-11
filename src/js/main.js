@@ -12,6 +12,8 @@ import '../css/footer.css';
 
 import { setupPersist } from './persist';
 import { setupSearch } from './search';
+import { setupTheme } from './theme';
 
 setupPersist();
 setupSearch();
+setupTheme();
