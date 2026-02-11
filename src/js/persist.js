@@ -37,9 +37,6 @@ export function restoreSearchQuery() {
 /** Saves the favorites to local storage. */
 export function persistFavorites() {
   const favorites = getFavorites();
-  if (favorites.length === 0) {
-    return;
-  }
   localStorage.setItem('favorites', JSON.stringify(favorites));
 }
 
