@@ -13,7 +13,7 @@ export function setupPersist() {
   window.addEventListener('load', () => {
     restoreFavorites();
     restoreSearchQuery();
-    restoreTheme();
+    // theme restores through html script tag to prevent fouc
   });
 }
 
@@ -51,11 +51,4 @@ export function restoreFavorites() {
 export function persistTheme() {
   const theme = document.documentElement.getAttribute('data-theme');
   localStorage.setItem('theme', theme);
-}
-
-export function restoreTheme() {
-  const theme = localStorage.getItem('theme');
-  if (theme) {
-    setTheme(theme);
-  }
 }
