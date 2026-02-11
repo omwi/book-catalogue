@@ -34,7 +34,7 @@ export function addSearchResults(books) {
     return;
   }
 
-  renderBooks(searchResults);
+  renderBooks(books);
 }
 
 /**Renders books to the DOM.
