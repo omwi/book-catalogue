@@ -1,3 +1,9 @@
+.search-results {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
 .book-container {
   --min-cols: 1;
   --max-cols: 5;
@@ -29,7 +35,7 @@
   );
 }
 
-.book-container .search-state {
+.search-results .search-state {
   display: flex;
   flex-direction: row;
   justify-content: center;

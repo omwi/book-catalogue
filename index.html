@@ -53,12 +53,8 @@
       </div>
 
       <div class="main-container">
-        <div id="book-container" class="book-container">
-          <div class="search-state">
-            <div class="spinner disabled"></div>
-            <h6 class="empty-search">Type to search</h6>
-            <h6 class="error disabled">Error</h6>
-          </div>
+        <div class="search-results">
+          <div id="book-container" class="book-container"></div>
           <template id="book-template">
             <article class="card book-card">
               <img alt="cover" src="/src/assets/default-book-cover.jpg" />
@@ -84,6 +80,11 @@
               </button>
             </article>
           </template>
+          <div class="search-state">
+            <div class="spinner disabled"></div>
+            <h6 class="empty-query">Type to search</h6>
+            <h6 class="error disabled">Error</h6>
+          </div>
         </div>
         <section class="favorites">
           <header>
@@ -105,15 +106,13 @@
           <div id="favorites-container" class="favorites-container">
             <template id="favorite-template">
               <div class="favorite-item">
-                <img
-                  alt="cover"
-                  src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
-                  data-src=""
-                />
-                <div class="book-info">
-                  <p>Title</p>
-                  <small class="author">Author</small>
-                  <small class="year">Year</small>
+                <div class="favorite-item-left">
+                  <img alt="cover" src="/src/assets/default-book-cover.jpg" />
+                  <div class="book-info">
+                    <p>Title</p>
+                    <small class="author">Author</small>
+                    <small class="year">Year</small>
+                  </div>
                 </div>
 
                 <button type="button" class="icon-button active">

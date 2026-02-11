@@ -1,32 +1,49 @@
-import { renderBooks } from './render';
+import { getFavorites, setFavorites } from './favorites';
+import { performSearch } from './search';
 
-/** Setup local storage persistence. */
+/** Sets up persistence of favorites and search query. */
 export function setupPersist() {
-  window.addEventListener('load', restoreSearchState);
+  window.addEventListener('beforeunload', () => {
+    persistFavorites();
+    persistSearchQuery();
+  });
+
+  window.addEventListener('load', () => {
+    restoreFavorites();
+    restoreSearchQuery();
+  });
 }
 
-export function restoreSearchState() {
+/** Saves the search query to local storage.
+ * @param {string} query - The search query.
+ */
+export function persistSearchQuery() {
+  const query = document.getElementById('search-input').value;
+  localStorage.setItem('query', query);
+}
+
+/** Restores the search query from local storage. */
+export function restoreSearchQuery() {
   const query = localStorage.getItem('query');
   if (query) {
     document.getElementById('search-input').value = query;
-  }
-
-  const data = localStorage.getItem('books');
-  if (data) {
-    renderBooks(JSON.parse(data));
-  } else {
+    performSearch(query);
   }
 }
 
-/** Persists the search query & search results to local storage.
- * @param {Array} books - An array of books from search results.
- * @param {string} query - The search query.
- */
-export function persistSearchState(books, query) {
-  if (books && books.length > 0) {
-    localStorage.setItem('books', JSON.stringify(books));
-  } else {
-    localStorage.removeItem('books');
+/** Saves the favorites to local storage. */
+export function persistFavorites() {
+  const favorites = getFavorites();
+  if (favorites.length === 0) {
+    return;
   }
-  localStorage.setItem('query', query);
+  localStorage.setItem('favorites', JSON.stringify(favorites));
+}
+
+/** Restores the favorites from local storage. */
+export function restoreFavorites() {
+  const data = localStorage.getItem('favorites');
+  if (data) {
+    setFavorites(JSON.parse(data));
+  }
 }

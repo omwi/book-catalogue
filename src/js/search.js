@@ -1,13 +1,14 @@
 import { fetchBooks } from './api';
 import { SEARCH_DEBOUNCE_MS } from './config';
-import { persistSearchState } from './persist';
 import {
-  clearBooks,
-  renderBooks,
-  showEmptySearchMessage,
+  hideEmptyQueryMessage,
+  hideErrorMessage,
+  hideSpinner,
+  showEmptyQueryMessage,
   showErrorMessage,
   showSpinner,
-} from './render';
+} from './render-utils';
+import { clearSearchResults, setSearchResults } from './search-results';
 import { debounce, mapSearchResults } from './utils';
 
 /** Setup search functionality. */
@@ -18,30 +19,27 @@ export function setupSearch() {
     SEARCH_DEBOUNCE_MS,
   );
   searchInput.addEventListener('input', (e) => {
+    hideErrorMessage();
     debouncedSearch(e);
   });
 }
 
-/** Performs an API call to fetch books based on search query.
- * Handles search state (spinner, empty search message, error message)
+/** Performs a search. Handles spinner, empty query message and error message.
+ * @param {string} query - The search query.
  * */
-function performSearch(query) {
-  clearBooks();
+export function performSearch(query) {
+  clearSearchResults();
+
+  hideEmptyQueryMessage();
   if (!query) {
-    showEmptySearchMessage();
-    persistSearchState([], query);
+    showEmptyQueryMessage();
     return;
   }
 
   showSpinner();
   fetchBooks(query)
     .then((searchResults) => mapSearchResults(searchResults))
-    .then((books) => {
-      if (books.length === 0) {
-        throw new Error('No books found');
-      }
-      persistSearchState(books, query);
-      renderBooks(books);
-    })
-    .catch((error) => showErrorMessage(error.message));
+    .then((books) => setSearchResults(books))
+    .catch((error) => showErrorMessage(error.message))
+    .finally(() => hideSpinner());
 }
