@@ -5,8 +5,6 @@
 }
 
 .book-container {
-  --min-cols: 1;
-  --max-cols: 5;
   --grid-column-gap: var(--space-md);
   --grid-row-gap: var(--space-md);
 
@@ -14,8 +12,11 @@
   flex-grow: 1;
   display: grid;
   gap: var(--grid-row-gap) var(--grid-column-gap);
+
+  --min-cols: 1;
+  --max-cols: 5;
   grid-template-columns: repeat(
-    auto-fit,
+    auto-fill,
     minmax(
       min(
         (
