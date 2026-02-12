@@ -1,4 +1,4 @@
-import { updateFavoriteCount } from './render-utils';
+import { updateFavoriteCount } from '../utils/render-utils';
 
 let favorites = [];
 

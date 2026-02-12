@@ -1,6 +1,5 @@
 import { getFavorites, setFavorites } from './favorites';
 import { performSearch } from './search';
-import { setTheme } from './theme';
 
 /** Sets up persistence of favorites, search query and theme. */
 export function setupPersist() {

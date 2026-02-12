@@ -1,4 +1,4 @@
-import { COVER_API_URL } from './config';
+import { COVER_API_URL } from '../config';
 
 /**
  * Debounces a function execution.

@@ -1,5 +1,5 @@
-import { addFavorite, isFavorite, toggleFavorite } from './favorites.js';
-import { showErrorMessage } from './render-utils.js';
+import { isFavorite, toggleFavorite } from '../favorites/favorites.js';
+import { showErrorMessage } from '../utils/render-utils.js';
 
 let searchResults = [];
 

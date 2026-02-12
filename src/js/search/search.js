@@ -1,5 +1,5 @@
-import { fetchBooks } from './api';
-import { PAGE_SIZE, SEARCH_DEBOUNCE_MS } from './config';
+import { fetchBooks } from '../api';
+import { PAGE_SIZE, SEARCH_DEBOUNCE_MS } from '../config';
 import {
   hideEmptyQueryMessage,
   hideErrorMessage,
@@ -7,9 +7,9 @@ import {
   showEmptyQueryMessage,
   showErrorMessage,
   showSpinner,
-} from './render-utils';
+} from '../utils/render-utils';
+import { debounce, mapSearchResults } from '../utils/utils';
 import { addSearchResults, clearSearchResults } from './search-results';
-import { debounce, mapSearchResults } from './utils';
 
 let page = 1;
 let numFound = -1;
