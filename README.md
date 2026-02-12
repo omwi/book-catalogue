@@ -12,6 +12,7 @@ For pnpm
 pnpm i
 pnpm build
 pnpm preview
+
 ```
 
 For npm
@@ -20,6 +21,7 @@ For npm
 npm i
 npm run build
 npm run preview
+
 ```
 
 ## Features
